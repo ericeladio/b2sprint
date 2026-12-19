@@ -1,5 +1,7 @@
 # B2 Sprint
 
+Live: https://b2sprint.vercel.app/
+
 A personal 12-week English B2 study dashboard (45 min/day, Monday–Friday) built with React, Vite and TypeScript.
 
 ## What is included
