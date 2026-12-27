@@ -18,7 +18,7 @@ describe('computeStats', () => {
     expect(stats.percent).toBe(0)
     expect(stats.tasksDone).toBe(0)
     expect(stats.tasksTotal).toBeGreaterThan(0)
-    expect(stats.minutesTotal).toBe(60 * 45)
+    expect(stats.minutesTotal).toBe(10 * 45 + 50 * 65)
     expect(stats.currentDay?.day.id).toBe('m1-w1-d1')
     expect(stats.badges.every((badge) => !badge.earned)).toBe(true)
   })

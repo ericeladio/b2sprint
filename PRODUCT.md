@@ -3,7 +3,7 @@
 ## Product truth
 
 - A single-learner, browser-based study tracker for a 12-week English plan aiming at CEFR B2.
-- 60 lessons: 12 weeks, 5 days a week, 45 minutes per day. Months 1–3 are open; Week 13 is the final assessment.
+- 60 lessons: 12 weeks, 5 days a week. Weeks 1–2 are 45 minutes per day; from Week 3 every day is 65 minutes (adds a 10-minute Engoo Role-play choice and a 10-minute Anki review of earlier topics). Months 1–3 are open; Week 13 is the final assessment.
 - Use British Council, BBC Learning English and other free resources. The final check is the British Council EnglishScore.
 - Daily tasks, writing drafts, notes and checklists are persisted in local browser storage. No accounts, no server, no sync.
 - Pages: Dashboard, Study plan, Progress (including export/import/reset), Resources.

@@ -2,7 +2,7 @@
 
 Live: https://b2sprint.vercel.app/
 
-A personal 12-week English B2 study dashboard (45 min/day, Monday–Friday) built with React, Vite and TypeScript.
+A personal 12-week English B2 study dashboard (45 min/day in Weeks 1–2, 65 min/day from Week 3, Monday–Friday) built with React, Vite and TypeScript.
 
 ## What is included
 
@@ -12,6 +12,7 @@ A personal 12-week English B2 study dashboard (45 min/day, Monday–Friday) buil
   - Wednesday: British Council B2 listening + long audio (Audio Zone / LearnEnglish Teens)
   - Thursday: British Council B2 reading (or LearnEnglish Teens B2 reading in Weeks 9 and 12) + Engoo Daily News article (Level 7–8) + speaking aloud
   - Friday: British Council / LearnEnglish Teens writing guide + your own 140–190 word text
+  - Every day from Week 3: Engoo Role-play (choose one scenario, 10 min) + Anki review of earlier topics (10 min)
 - **Progress tracking** saved in `localStorage` (`b2-sprint-progress-v1`): task checklists, writings, notes, streaks, weekly chart, activity heatmap and badges.
 - **Backup**: export/import progress as JSON from the Progress tab.
 - **Week 13 final check**: British Council EnglishScore (booked via the British Council México page) with a before/test-day/after checklist in the Resources tab and a locked preview in the Plan tab.
@@ -38,7 +39,7 @@ npm run preview
 
 ## Week 13 final check
 
-After all 60 lessons, take the British Council EnglishScore test (booked via the British Council México page) to confirm your B2 level. The official links and the before/test-day/after checklist are in the Resources tab. If you edit the curriculum, keep each day at 45 minutes total, keep writing prompts at 140–190 words, and run `npm test`, `npm run lint`, `npm run typecheck` and `npm run build`.
+After all 60 lessons, take the British Council EnglishScore test (booked via the British Council México page) to confirm your B2 level. The official links and the before/test-day/after checklist are in the Resources tab. If you edit the curriculum, keep Weeks 1–2 at 45 minutes total and Weeks 3–12 at 65 minutes total, keep writing prompts at 140–190 words, and run `npm test`, `npm run lint`, `npm run typecheck` and `npm run build`.
 
 ## Link notes
 

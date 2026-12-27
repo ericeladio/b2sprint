@@ -35,7 +35,7 @@ export function PlanView({
         <div className="page-hero__text">
           <h1 className="page-hero__title">Your 12-week B2 study plan</h1>
           <p className="page-hero__sub">
-            Months 1–3 unlocked · 12 weeks · 60 lessons · 45 minutes a day, Monday to Friday
+            Months 1–3 unlocked · 12 weeks · 60 lessons · 45 min/day in Weeks 1–2, 65 min/day from Week 3
           </p>
         </div>
         <div className="page-hero__stats">
@@ -59,9 +59,11 @@ export function PlanView({
       <section className="plan-note">
         <Target size={18} aria-hidden="true" />
         <p>
-          Each day is 45 minutes: grammar on Monday, BBC video on Tuesday, listening on Wednesday,
-          reading and speaking on Thursday, writing on Friday. Tick each task as you finish it —
-          your progress, writings and notes are saved in this browser.
+          Weeks 1–2 are 45 minutes a day: grammar on Monday, BBC video on Tuesday, listening on
+          Wednesday, reading and speaking on Thursday, writing on Friday. From Week 3, every day
+          adds 20 minutes: 10 for an Engoo Role-play you choose and 10 for an Anki review of earlier
+          topics. Tick each task as you finish it — your progress, writings and notes are saved in
+          this browser.
         </p>
       </section>
 

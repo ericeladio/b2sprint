@@ -6,6 +6,42 @@ const TEENS = 'https://learnenglishteens.britishcouncil.org'
 
 const category = (label: string, url: string): ResourceLink => ({ label, url })
 
+const engooRolePlay: ResourceLink = category(
+  'Engoo · Role-play (choose any scenario)',
+  'https://engoo.com/app/role-play',
+)
+
+function addDailyPractice(weeks: Week[]): Week[] {
+  return weeks.map((week) => ({
+    ...week,
+    days: week.days.map((day) => {
+      if (day.week < 3) return day
+      return {
+        ...day,
+        tasks: [
+          ...day.tasks,
+          {
+            id: `${day.id}-roleplay`,
+            title: 'Engoo Role-play: choose one scenario',
+            minutes: 10,
+            description:
+              'Open Engoo Role-play, choose one scenario yourself and act out both roles out loud. Note two useful phrases.',
+            links: [engooRolePlay],
+          },
+          {
+            id: `${day.id}-anki`,
+            title: 'Anki: review previous topics',
+            minutes: 10,
+            description:
+              'Review your Anki cards from earlier weeks for 10 minutes: grammar, vocabulary and notes from previous lessons.',
+            links: [],
+          },
+        ],
+      }
+    }),
+  }))
+}
+
 interface GrammarDayInput {
   id: string
   week: number
@@ -589,10 +625,10 @@ const month1Weeks: Week[] = [
 export const month1: Month = {
   number: 1,
   title: 'Month 1 · Build your B2 base',
-  subtitle: 'Weeks 1–4 · 20 lessons · 45 minutes a day, Monday to Friday',
+  subtitle: 'Weeks 1–4 · 45 min/day in Weeks 1–2, 65 min/day from Week 3',
   cefr: 'B1 → B2',
   locked: false,
-  weeks: month1Weeks,
+  weeks: addDailyPractice(month1Weeks),
 }
 
 const month2Weeks: Week[] = [
@@ -1374,19 +1410,19 @@ const month3Weeks: Week[] = [
 export const month2: Month = {
   number: 2,
   title: 'Month 2 · Speak with confidence',
-  subtitle: 'Weeks 5–8 · 20 lessons · 45 minutes a day, Monday to Friday',
+  subtitle: 'Weeks 5–8 · 20 lessons · 65 minutes a day, Monday to Friday',
   cefr: 'B2',
   locked: false,
-  weeks: month2Weeks,
+  weeks: addDailyPractice(month2Weeks),
 }
 
 export const month3: Month = {
   number: 3,
   title: 'Month 3 · Exam-ready B2',
-  subtitle: 'Weeks 9–12 · 20 lessons · 45 minutes a day, Monday to Friday',
+  subtitle: 'Weeks 9–12 · 20 lessons · 65 minutes a day, Monday to Friday',
   cefr: 'B2',
   locked: false,
-  weeks: month3Weeks,
+  weeks: addDailyPractice(month3Weeks),
 }
 
 export const months: Month[] = [month1, month2, month3]
@@ -1491,6 +1527,13 @@ export const resourceGroups: ResourceGroup[] = [
       category('Comparing two charts', `${BC}/free-resources/writing/b2/comparing-two-charts`),
       category('A summary of a line graph', `${BC}/free-resources/writing/b2/summary-line-graph`),
     ],
+  },
+  {
+    id: 'speaking',
+    title: 'Speaking & review (from Week 3)',
+    description:
+      'Daily practice from Week 3: choose one Engoo Role-play scenario and review earlier topics in Anki for 10 minutes.',
+    items: [engooRolePlay],
   },
   {
     id: 'assessment',

@@ -34,11 +34,28 @@ describe('Months 1–3 curriculum', () => {
     }
   })
 
-  it('gives exactly 45 minutes of tasks every day', () => {
+  it('gives 45 minutes in Weeks 1–2 and 65 minutes from Week 3', () => {
     for (const day of allDays) {
       const total = day.tasks.reduce((sum, task) => sum + task.minutes, 0)
-      expect(total, `${day.id} (${day.weekday})`).toBe(45)
+      expect(total, `${day.id} (${day.weekday})`).toBe(day.week >= 3 ? 65 : 45)
       expect(day.tasks.every((task) => task.minutes > 0)).toBe(true)
+    }
+  })
+
+  it('adds Engoo Role-play and Anki checks every weekday from Week 3', () => {
+    for (const day of allDays) {
+      const rolePlay = day.tasks.find((task) => task.id === `${day.id}-roleplay`)
+      const anki = day.tasks.find((task) => task.id === `${day.id}-anki`)
+      if (day.week < 3) {
+        expect(rolePlay).toBeUndefined()
+        expect(anki).toBeUndefined()
+      } else {
+        expect(rolePlay?.minutes).toBe(10)
+        expect(rolePlay?.links.map((link) => link.url)).toEqual([
+          'https://engoo.com/app/role-play',
+        ])
+        expect(anki?.minutes).toBe(10)
+      }
     }
   })
 
