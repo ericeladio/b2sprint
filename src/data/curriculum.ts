@@ -36,6 +36,15 @@ function addDailyPractice(weeks: Week[]): Week[] {
               'Review your Anki cards from earlier weeks for 10 minutes: grammar, vocabulary and notes from previous lessons.',
             links: [],
           },
+          {
+            id: `${day.id}-reading`,
+            title: 'Daily reading: 20 minutes',
+            minutes: 20,
+            optional: true,
+            description:
+              'Optional extra: read any English text for 20 minutes (a book, article or news story). Write the title and two new words in your notes.',
+            links: [],
+          },
         ],
       }
     }),

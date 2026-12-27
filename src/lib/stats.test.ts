@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import { createEmptyState, normalizeState } from './storage'
 import { computeStats, evaluateBadges } from './stats'
+import { weeklyExamId, weeklyExamMinutes } from './examPrompt'
 import { countWords } from './words'
 
 describe('countWords', () => {
@@ -21,6 +22,36 @@ describe('computeStats', () => {
     expect(stats.minutesTotal).toBe(10 * 45 + 50 * 65)
     expect(stats.currentDay?.day.id).toBe('m1-w1-d1')
     expect(stats.badges.every((badge) => !badge.earned)).toBe(true)
+  })
+
+  it('counts optional reading minutes as studied without changing required completion', () => {
+    const state = createEmptyState()
+    state.completedTasks['m1-w3-d1-reading'] = true
+    const stats = computeStats(state)
+    const day = stats.days.find((item) => item.day.id === 'm1-w3-d1')
+    expect(day?.tasksTotal).toBe(5)
+    expect(day?.tasksDone).toBe(0)
+    expect(day?.minutesTotal).toBe(65)
+    expect(day?.optionalMinutesDone).toBe(20)
+    expect(day?.minutesDone).toBe(20)
+    expect(stats.tasksDone).toBe(0)
+    expect(stats.minutesDone).toBe(20)
+    expect(stats.optionalMinutesDone).toBe(20)
+  })
+
+  it('counts completed weekly exam minutes without changing required progress', () => {
+    const state = createEmptyState()
+    state.completedTasks[weeklyExamId(1)] = true
+    const stats = computeStats(state)
+    const week1 = stats.weeks[0]
+    expect(week1.tasksDone).toBe(0)
+    expect(week1.percent).toBe(0)
+    expect(week1.minutesTotal).toBe(5 * 45)
+    expect(week1.optionalMinutesDone).toBe(weeklyExamMinutes(1))
+    expect(week1.minutesDone).toBe(weeklyExamMinutes(1))
+    expect(stats.optionalMinutesDone).toBe(weeklyExamMinutes(1))
+    expect(stats.minutesDone).toBe(weeklyExamMinutes(1))
+    expect(stats.daysComplete).toBe(0)
   })
 
   it('tracks task completion, minutes and current day', () => {

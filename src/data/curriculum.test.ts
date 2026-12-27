@@ -34,15 +34,29 @@ describe('Months 1–3 curriculum', () => {
     }
   })
 
-  it('gives 45 minutes in Weeks 1–2 and 65 minutes from Week 3', () => {
+  it('gives 45 required minutes in Weeks 1–2 and 65 from Week 3', () => {
     for (const day of allDays) {
-      const total = day.tasks.reduce((sum, task) => sum + task.minutes, 0)
+      const total = day.tasks
+        .filter((task) => !task.optional)
+        .reduce((sum, task) => sum + task.minutes, 0)
       expect(total, `${day.id} (${day.weekday})`).toBe(day.week >= 3 ? 65 : 45)
       expect(day.tasks.every((task) => task.minutes > 0)).toBe(true)
       const hasDailyPractice = day.tasks.some((task) =>
         task.id === `${day.id}-roleplay` || task.id === `${day.id}-anki`,
       )
       expect(hasDailyPractice, `${day.id} (${day.weekday})`).toBe(day.week >= 3)
+    }
+  })
+
+  it('adds an optional 20-minute reading check every weekday from Week 3', () => {
+    for (const day of allDays) {
+      const reading = day.tasks.find((task) => task.id === `${day.id}-reading`)
+      if (day.week < 3) {
+        expect(reading, `${day.id} (${day.weekday})`).toBeUndefined()
+      } else {
+        expect(reading?.optional, `${day.id} (${day.weekday})`).toBe(true)
+        expect(reading?.minutes, `${day.id} (${day.weekday})`).toBe(20)
+      }
     }
   })
 

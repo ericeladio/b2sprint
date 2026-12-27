@@ -3,8 +3,10 @@ import { CheckCircle2, Lock, Target } from 'lucide-react'
 import { lockedMonths, months } from '../data/curriculum'
 import type { ProgressState } from '../types'
 import type { Stats } from '../lib/stats'
+import { weeklyExamId } from '../lib/examPrompt'
 import { DayCard } from './DayCard'
 import { LockedMonth } from './LockedMonth'
+import { WeeklyExamPrompt } from './WeeklyExamPrompt'
 
 interface PlanViewProps {
   state: ProgressState
@@ -62,8 +64,11 @@ export function PlanView({
           Weeks 1–2 are 45 minutes a day with no extra tasks: grammar on Monday, BBC video on
           Tuesday, listening on Wednesday, reading and speaking on Thursday, writing on Friday.
           Weeks 3–12 are 65 minutes a day: the same 45-minute lesson plus 10 minutes for an Engoo
-          Role-play you choose and 10 minutes for an Anki review of earlier topics. Tick each task
-          as you finish it — your progress, writings and notes are saved in this browser.
+          Role-play you choose and 10 minutes for an Anki review of earlier topics. You can also
+          log an optional 20-minute daily reading and take an optional cumulative AI exam at the end
+          of each week. Their minutes count in “minutes studied”, but they do not count towards the
+          required 65 minutes or block your progress. Tick each task as you finish it — your
+          progress, writings and notes are saved in this browser.
         </p>
       </section>
 
@@ -78,6 +83,7 @@ export function PlanView({
 
           {month.weeks.map((week) => {
             const weekStat = stats.weeks.find((item) => item.week === week.number)
+            const examId = weeklyExamId(week.number)
             return (
               <section
                 key={week.number}
@@ -132,6 +138,11 @@ export function PlanView({
                     />
                   ))}
                 </div>
+                <WeeklyExamPrompt
+                  weekNumber={week.number}
+                  done={Boolean(state.completedTasks[examId])}
+                  onToggleExam={() => onToggleTask(examId)}
+                />
               </section>
             )
           })}

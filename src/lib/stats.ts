@@ -1,5 +1,6 @@
 import { allDays, allTasks, months, writingDays } from '../data/curriculum'
 import type { Day, ProgressState, Week } from '../types'
+import { weeklyExamId, weeklyExamMinutes } from './examPrompt'
 import { countWords } from './words'
 
 export interface WeekStats {
@@ -9,6 +10,7 @@ export interface WeekStats {
   tasksTotal: number
   minutesDone: number
   minutesTotal: number
+  optionalMinutesDone: number
   percent: number
   writingDone: number
   writingTotal: number
@@ -20,6 +22,7 @@ export interface DayStats {
   tasksTotal: number
   minutesDone: number
   minutesTotal: number
+  optionalMinutesDone: number
   complete: boolean
   writingWords: number
 }
@@ -36,6 +39,7 @@ export interface Stats {
   tasksTotal: number
   minutesDone: number
   minutesTotal: number
+  optionalMinutesDone: number
   percent: number
   daysComplete: number
   daysStarted: number
@@ -137,12 +141,17 @@ export function evaluateBadges(input: BadgeInput): Badge[] {
 }
 
 function dayStats(day: Day, state: ProgressState): DayStats {
-  const tasksTotal = day.tasks.length
-  const tasksDone = day.tasks.filter((task) => state.completedTasks[task.id]).length
-  const minutesTotal = day.tasks.reduce((sum, task) => sum + task.minutes, 0)
-  const minutesDone = day.tasks
-    .filter((task) => state.completedTasks[task.id])
+  const requiredTasks = day.tasks.filter((task) => !task.optional)
+  const tasksTotal = requiredTasks.length
+  const tasksDone = requiredTasks.filter((task) => state.completedTasks[task.id]).length
+  const minutesTotal = requiredTasks.reduce((sum, task) => sum + task.minutes, 0)
+  const optionalMinutesDone = day.tasks
+    .filter((task) => task.optional && state.completedTasks[task.id])
     .reduce((sum, task) => sum + task.minutes, 0)
+  const minutesDone =
+    requiredTasks
+      .filter((task) => state.completedTasks[task.id])
+      .reduce((sum, task) => sum + task.minutes, 0) + optionalMinutesDone
   const writingWords = day.writing ? countWords(state.writings[day.id]?.text ?? '') : 0
   return {
     day,
@@ -150,6 +159,7 @@ function dayStats(day: Day, state: ProgressState): DayStats {
     tasksTotal,
     minutesDone,
     minutesTotal,
+    optionalMinutesDone,
     complete: tasksDone === tasksTotal,
     writingWords,
   }
@@ -160,7 +170,12 @@ function weekStats(week: Week, state: ProgressState): WeekStats {
   const tasksTotal = days.reduce((sum, d) => sum + d.tasksTotal, 0)
   const tasksDone = days.reduce((sum, d) => sum + d.tasksDone, 0)
   const minutesTotal = days.reduce((sum, d) => sum + d.minutesTotal, 0)
-  const minutesDone = days.reduce((sum, d) => sum + d.minutesDone, 0)
+  const examMinutes = state.completedTasks[weeklyExamId(week.number)]
+    ? weeklyExamMinutes(week.number)
+    : 0
+  const optionalMinutesDone =
+    days.reduce((sum, d) => sum + d.optionalMinutesDone, 0) + examMinutes
+  const minutesDone = days.reduce((sum, d) => sum + d.minutesDone, 0) + examMinutes
   const writingTotal = week.days.filter((day) => day.writing).length
   const writingDone = week.days.filter(
     (day) => day.writing && state.completedTasks[`${day.id}-t2`],
@@ -172,6 +187,7 @@ function weekStats(week: Week, state: ProgressState): WeekStats {
     tasksTotal,
     minutesDone,
     minutesTotal,
+    optionalMinutesDone,
     percent: tasksTotal === 0 ? 0 : Math.round((tasksDone / tasksTotal) * 100),
     writingDone,
     writingTotal,
@@ -180,11 +196,12 @@ function weekStats(week: Week, state: ProgressState): WeekStats {
 
 export function computeStats(state: ProgressState): Stats {
   const days = allDays.map((day) => dayStats(day, state))
-  const tasksTotal = allTasks.length
+  const weeks = months.flatMap((month) => month.weeks).map((week) => weekStats(week, state))
+  const tasksTotal = allTasks.filter((task) => !task.optional).length
   const tasksDone = days.reduce((sum, d) => sum + d.tasksDone, 0)
   const minutesTotal = days.reduce((sum, d) => sum + d.minutesTotal, 0)
-  const minutesDone = days.reduce((sum, d) => sum + d.minutesDone, 0)
-  const weeks = months.flatMap((month) => month.weeks).map((week) => weekStats(week, state))
+  const minutesDone = weeks.reduce((sum, w) => sum + w.minutesDone, 0)
+  const optionalMinutesDone = weeks.reduce((sum, w) => sum + w.optionalMinutesDone, 0)
   const daysComplete = days.filter((d) => d.complete).length
   const daysStarted = days.filter((d) => d.tasksDone > 0 || d.writingWords > 0).length
   const grammarDaysComplete = days.filter((d) => d.day.skill === 'grammar' && d.complete).length
@@ -197,6 +214,7 @@ export function computeStats(state: ProgressState): Stats {
     tasksTotal,
     minutesDone,
     minutesTotal,
+    optionalMinutesDone,
     percent: tasksTotal === 0 ? 0 : Math.round((tasksDone / tasksTotal) * 100),
     daysComplete,
     daysStarted,

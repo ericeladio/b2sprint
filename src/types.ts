@@ -14,6 +14,7 @@ export interface Task {
   description: string
   links: ResourceLink[]
   tip?: string
+  optional?: boolean
 }
 
 export interface WritingPrompt {

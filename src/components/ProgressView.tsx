@@ -76,7 +76,10 @@ export function ProgressView({ state, stats, onExport, onImport, onReset }: Prog
             <span className="stat-card__value-small">/{stats.minutesTotal}</span>
           </span>
           <span className="stat-card__label">Minutes studied</span>
-          <span className="stat-card__hint">{stats.tasksDone} tasks completed</span>
+          <span className="stat-card__hint">
+            {stats.tasksDone} tasks completed
+            {stats.optionalMinutesDone > 0 ? ` · incl. ${stats.optionalMinutesDone} optional min` : ''}
+          </span>
         </div>
         <div className="stat-card">
           <span className="stat-card__value">
@@ -125,7 +128,11 @@ export function ProgressView({ state, stats, onExport, onImport, onReset }: Prog
                   </strong>
                   <span>
                     {week.tasksDone}/{week.tasksTotal} tasks · {week.minutesDone}/
-                    {week.minutesTotal} min · writing {week.writingDone}/{week.writingTotal}
+                    {week.minutesTotal} min
+                    {week.optionalMinutesDone > 0
+                      ? ` (incl. ${week.optionalMinutesDone} optional)`
+                      : ''}{' '}
+                    · writing {week.writingDone}/{week.writingTotal}
                   </span>
                 </div>
                 <div className="week-table__bar">

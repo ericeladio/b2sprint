@@ -1136,6 +1136,102 @@ a {
   gap: 12px;
 }
 
+.weekly-exam {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 16px 18px;
+  border: 1px dashed #cdbfe3;
+  border-radius: 12px;
+  background: var(--paper-tint);
+}
+
+.weekly-exam.is-done {
+  border-color: #bfe8d1;
+  background: #f3fbf7;
+}
+
+.weekly-exam__head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.weekly-exam__title {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  margin: 0;
+  font-size: 0.96rem;
+  font-weight: 700;
+  color: var(--indigo-800);
+}
+
+.weekly-exam__desc {
+  margin: 0;
+  font-size: 0.88rem;
+  color: #49405f;
+}
+
+.weekly-exam__actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.weekly-exam__check {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 13px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: #fff;
+  color: var(--indigo-800);
+  font: inherit;
+  font-size: 0.84rem;
+  font-weight: 650;
+  cursor: pointer;
+  transition: background 0.15s ease, border-color 0.15s ease;
+}
+
+.weekly-exam__check:hover {
+  border-color: var(--indigo-600);
+}
+
+.weekly-exam__check.is-done {
+  border-color: #bfe8d1;
+  background: #fff;
+}
+
+.weekly-exam__box {
+  display: grid;
+  place-items: center;
+  width: 18px;
+  height: 18px;
+  border: 2px solid #bfb3d9;
+  border-radius: 5px;
+  color: #fff;
+}
+
+.weekly-exam__check.is-done .weekly-exam__box {
+  border-color: var(--green-500);
+  background: var(--green-500);
+}
+
+.weekly-exam__status {
+  margin: 0;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--green-600);
+}
+
+.weekly-exam__status--error {
+  color: var(--red-600);
+}
+
 /* ---------- Day card ---------- */
 
 .day-card {
@@ -2931,6 +3027,10 @@ h3,
 .task.is-done {
   background: #f3fbf7;
   border-color: #bfe8d1;
+}
+
+.task.is-optional {
+  border-style: dashed;
 }
 
 .task__check {

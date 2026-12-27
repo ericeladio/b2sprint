@@ -13,6 +13,8 @@ A personal 12-week English B2 study dashboard (45 min/day in Weeks 1–2, 65 min
   - Thursday: British Council B2 reading (or LearnEnglish Teens B2 reading in Weeks 9 and 12) + Engoo Daily News article (Level 7–8) + speaking aloud
   - Friday: British Council / LearnEnglish Teens writing guide + your own 140–190 word text
   - Every day in Weeks 3–12: 45-minute base lesson + Engoo Role-play (choose one scenario, 10 min) + Anki review of earlier topics (10 min) = 65 min/day
+  - Optional every day in Weeks 3–12: a 20-minute daily reading check whose minutes count as studied time (not required for completion)
+  - Optional at the end of every week: a cumulative AI exam prompt (15–60 min, 10–30 questions) with a check to log it; its minutes count as studied time
 - **Progress tracking** saved in `localStorage` (`b2-sprint-progress-v1`): task checklists, writings, notes, streaks, weekly chart, activity heatmap and badges.
 - **Backup**: export/import progress as JSON from the Progress tab.
 - **Week 13 final check**: British Council EnglishScore (booked via the British Council México page) with a before/test-day/after checklist in the Resources tab and a locked preview in the Plan tab.

@@ -63,7 +63,11 @@ export function Dashboard({ stats, onNavigate, onContinue }: DashboardProps) {
                 </strong>
                 <span className="hero__continue-meta">
                   {current.tasksTotal - current.tasksDone} tasks left ·{' '}
-                  {current.minutesTotal - current.minutesDone} min
+                  {Math.max(
+                    0,
+                    current.minutesTotal - (current.minutesDone - current.optionalMinutesDone),
+                  )}{' '}
+                  required min
                 </span>
               </div>
               <button
@@ -108,7 +112,7 @@ export function Dashboard({ stats, onNavigate, onContinue }: DashboardProps) {
           </div>
           <span className="hero__panel-meta">
             {current
-              ? `${weekStat?.minutesDone ?? 0} of ${weekStat?.minutesTotal ?? 0} min this week`
+              ? `${weekStat?.minutesDone ?? 0} min studied this week · ${weekStat?.minutesTotal ?? 0} required`
               : 'All 12 weeks done'}
           </span>
           <span className="hero__panel-total">
@@ -132,7 +136,10 @@ export function Dashboard({ stats, onNavigate, onContinue }: DashboardProps) {
           </span>
           <span className="stat-card__value">{stats.minutesDone}</span>
           <span className="stat-card__label">Minutes studied</span>
-          <span className="stat-card__hint">of {stats.minutesTotal} planned</span>
+          <span className="stat-card__hint">
+            of {stats.minutesTotal} required
+            {stats.optionalMinutesDone > 0 ? ` · incl. ${stats.optionalMinutesDone} optional` : ''}
+          </span>
         </div>
         <div className="stat-card">
           <span className="stat-card__icon stat-card__icon--green" aria-hidden="true">

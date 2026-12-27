@@ -25,7 +25,7 @@ function TaskRow({
   onToggle: () => void
 }) {
   return (
-    <li className={`task${done ? ' is-done' : ''}`}>
+    <li className={`task${done ? ' is-done' : ''}${task.optional ? ' is-optional' : ''}`}>
       <button
         type="button"
         role="checkbox"
@@ -40,7 +40,7 @@ function TaskRow({
         <div className="task__top">
           <h5 className="task__title">{task.title}</h5>
           <span className="task__minutes">
-            <Clock size={13} aria-hidden="true" /> {task.minutes} min
+            <Clock size={13} aria-hidden="true" /> {task.minutes} min{task.optional ? ' · optional' : ''}
           </span>
         </div>
         <p className="task__desc">{task.description}</p>
@@ -78,9 +78,10 @@ export function DayCard({
   const [open, setOpen] = useState(defaultOpen)
   const meta = SKILL_META[day.skill]
   const Icon = meta.icon
-  const tasksDone = day.tasks.filter((task) => state.completedTasks[task.id]).length
-  const complete = tasksDone === day.tasks.length
-  const totalMinutes = day.tasks.reduce((sum, task) => sum + task.minutes, 0)
+  const requiredTasks = day.tasks.filter((task) => !task.optional)
+  const tasksDone = requiredTasks.filter((task) => state.completedTasks[task.id]).length
+  const complete = tasksDone === requiredTasks.length
+  const totalMinutes = requiredTasks.reduce((sum, task) => sum + task.minutes, 0)
   const writingText = state.writings[day.id]?.text ?? ''
   const words = countWords(writingText)
   const panelId = `day-panel-${day.id}`
@@ -109,7 +110,7 @@ export function DayCard({
         </span>
         <span className="day-card__aside">
           <span className={`pill${complete ? ' pill--done' : ''}`}>
-            {complete ? 'Done' : `${tasksDone}/${day.tasks.length}`}
+            {complete ? 'Done' : `${tasksDone}/${requiredTasks.length}`}
           </span>
           <ChevronDown
             size={20}
