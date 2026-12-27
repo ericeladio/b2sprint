@@ -35,11 +35,19 @@ describe('weekly exam prompt', () => {
     expect(weeklyExamQuestions(12)).toBe(30)
   })
 
-  it('asks the AI to grade in the same chat and hide answers first', () => {
+  it('uses only multiple-choice questions with four options', () => {
+    const prompt = buildWeeklyExamPrompt(2)
+    expect(prompt).toContain('multiple-choice questions')
+    expect(prompt).toContain('exactly four options (A, B, C, D)')
+    expect(prompt).not.toContain('writing task')
+  })
+
+  it('asks the AI to grade in the same chat without extra instructions', () => {
     const prompt = buildWeeklyExamPrompt(2)
     expect(prompt).toContain('Do NOT show the answer key or correct answers yet.')
     expect(prompt).toContain('Wait for my answers')
-    expect(prompt).toContain('grade them in this same chat')
+    expect(prompt).toContain('grade them immediately in this same chat')
+    expect(prompt).toContain('without asking for confirmation or any extra instructions')
   })
 
   it('returns the exam id and metadata', () => {

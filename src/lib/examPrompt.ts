@@ -50,8 +50,8 @@ export function buildWeeklyExamPrompt(weekNumber: number): string {
   const minutes = weeklyExamMinutes(safeWeek)
   const questions = weeklyExamQuestions(safeWeek)
   const grammar = Math.max(3, Math.round(questions * 0.4))
-  const vocabulary = Math.max(2, Math.round(questions * 0.25))
-  const reading = Math.max(1, questions - 1 - grammar - vocabulary)
+  const vocabulary = Math.max(2, Math.round(questions * 0.3))
+  const reading = Math.max(1, questions - grammar - vocabulary)
   const topics = weeks.map(formatWeekTopics).join('\n\n')
 
   return `You are my B2 English exam writer and grader.
@@ -63,17 +63,19 @@ ${topics}
 
 Exam requirements:
 - Time target: about ${minutes} minutes.
-- Total items: ${questions} items: ${grammar} grammar questions, ${vocabulary} vocabulary questions, ${reading} reading comprehension questions, and 1 short writing task (40–80 words).
+- Total items: ${questions} multiple-choice questions: ${grammar} grammar questions, ${vocabulary} vocabulary questions and ${reading} reading comprehension questions.
+- Every question must have exactly four options (A, B, C, D) and only one correct answer.
+- For reading comprehension, include one or more short B2 texts (150–250 words total) followed by multiple-choice questions.
 - Use English only and keep the difficulty at CEFR B2.
 - Mix topics from all the covered weeks. Do not repeat the same structure too often.
 - Present the exam clearly numbered and grouped by section.
 - Do NOT show the answer key or correct answers yet.
-- Wait for my answers in a later message. When I send them, grade them in this same chat:
+- Wait for my answers in a later message (for example: 1B 2A 3C).
+- When I send my answers, grade them immediately in this same chat without asking for confirmation or any extra instructions:
   - Give a score per section and a total score out of 100.
   - Show the correct answer for every item I got wrong.
   - Explain each mistake briefly.
-  - Give 3 topics or skills I should review next.
-  - For the writing task, give a short B2 band score and 3 concrete improvements with one example sentence.`
+  - Give 3 topics or skills I should review next.`
 }
 
 export function getWeeklyExamSpec(weekNumber: number): WeeklyExamSpec {

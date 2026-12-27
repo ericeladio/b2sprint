@@ -51,8 +51,8 @@ export function WeeklyExamPrompt({ weekNumber, done, onToggleExam }: WeeklyExamP
         <span className="chip chip--soft">Optional</span>
       </div>
       <p className="weekly-exam__desc">
-        Copy a ready-to-use prompt for your AI chat: a {spec.minutes}-minute B2 exam with{' '}
-        {spec.questions} questions from {weekRange}, graded in the same chat.
+        Copy a ready-to-use prompt for your AI chat: a {spec.minutes}-minute multiple-choice B2
+        exam with {spec.questions} questions from {weekRange}, graded in the same chat.
       </p>
       <div className="weekly-exam__actions">
         <button type="button" className="btn btn--outline" onClick={handleCopy}>
