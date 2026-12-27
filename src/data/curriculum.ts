@@ -625,7 +625,7 @@ const month1Weeks: Week[] = [
 export const month1: Month = {
   number: 1,
   title: 'Month 1 · Build your B2 base',
-  subtitle: 'Weeks 1–4 · 45 min/day in Weeks 1–2, 65 min/day from Week 3',
+  subtitle: 'Weeks 1–4 · Weeks 1–2: 45 min/day · Weeks 3–4: 65 min/day',
   cefr: 'B1 → B2',
   locked: false,
   weeks: addDailyPractice(month1Weeks),

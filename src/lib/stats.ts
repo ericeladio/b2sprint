@@ -64,7 +64,7 @@ export function evaluateBadges(input: BadgeInput): Badge[] {
     {
       id: 'first-step',
       title: 'First step',
-      description: 'Complete your first 45-minute task list.',
+      description: 'Complete your first day’s task list.',
       earned: input.tasksDone >= 1,
     },
     {

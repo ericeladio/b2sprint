@@ -39,6 +39,10 @@ describe('Months 1–3 curriculum', () => {
       const total = day.tasks.reduce((sum, task) => sum + task.minutes, 0)
       expect(total, `${day.id} (${day.weekday})`).toBe(day.week >= 3 ? 65 : 45)
       expect(day.tasks.every((task) => task.minutes > 0)).toBe(true)
+      const hasDailyPractice = day.tasks.some((task) =>
+        task.id === `${day.id}-roleplay` || task.id === `${day.id}-anki`,
+      )
+      expect(hasDailyPractice, `${day.id} (${day.weekday})`).toBe(day.week >= 3)
     }
   })
 
@@ -47,14 +51,14 @@ describe('Months 1–3 curriculum', () => {
       const rolePlay = day.tasks.find((task) => task.id === `${day.id}-roleplay`)
       const anki = day.tasks.find((task) => task.id === `${day.id}-anki`)
       if (day.week < 3) {
-        expect(rolePlay).toBeUndefined()
-        expect(anki).toBeUndefined()
+        expect(rolePlay, `${day.id} (${day.weekday})`).toBeUndefined()
+        expect(anki, `${day.id} (${day.weekday})`).toBeUndefined()
       } else {
-        expect(rolePlay?.minutes).toBe(10)
+        expect(rolePlay?.minutes, `${day.id} (${day.weekday})`).toBe(10)
         expect(rolePlay?.links.map((link) => link.url)).toEqual([
           'https://engoo.com/app/role-play',
         ])
-        expect(anki?.minutes).toBe(10)
+        expect(anki?.minutes, `${day.id} (${day.weekday})`).toBe(10)
       }
     }
   })
