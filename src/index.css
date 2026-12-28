@@ -2272,13 +2272,15 @@ h3,
 }
 
 .btn--accent {
-  background: var(--cyan-500);
+  background: #fff;
   color: var(--indigo-900);
-  box-shadow: none;
+  border-color: rgba(255, 255, 255, 0.65);
+  box-shadow: 0 8px 22px rgba(18, 3, 46, 0.24);
 }
 
 .btn--accent:hover {
-  background: var(--cyan-400);
+  background: #f3edff;
+  border-color: #fff;
 }
 
 .btn--primary {
