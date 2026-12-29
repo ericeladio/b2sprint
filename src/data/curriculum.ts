@@ -485,7 +485,7 @@ const month1Weeks: Week[] = [
           },
           {
             label: 'Past habits: ‘used to’, ‘would’ and the past simple',
-            url: `${BC}/free-resources/grammar/b1-b2/past-habits-used-to-would-past-simple`,
+            url: `${BC}/free-resources/grammar/b1-b2-grammar/past-habits-used-to-would-past-simple`,
           },
         ],
         recap: 'Write one sentence with “unless” and two sentences about childhood habits using “used to” and “would”.',
@@ -1467,7 +1467,7 @@ export const resourceGroups: ResourceGroup[] = [
       category('Future forms', `${BC}/free-resources/grammar/b1-b2/future-forms-will-be-going-present-continuous`),
       category('Passives', `${BC}/free-resources/grammar/b1-b2/passives`),
       category('Conditionals: zero, first and second', `${BC}/free-resources/grammar/b1-b2/conditionals-zero-first-second`),
-      category('Past habits: used to, would, past simple', `${BC}/free-resources/grammar/b1-b2/past-habits-used-to-would-past-simple`),
+      category('Past habits: used to, would, past simple', `${BC}/free-resources/grammar/b1-b2-grammar/past-habits-used-to-would-past-simple`),
       category('Articles: a, an, the', `${BC}/free-resources/grammar/a1-a2-grammar/articles-a-an-the`),
       category('Articles: the or no article', `${BC}/free-resources/grammar/a1-a2-grammar/articles-the-or-no-article`),
       category('Modals of deduction: present', `${BC}/free-resources/grammar/b1-b2/modals-deductions-about-present`),
